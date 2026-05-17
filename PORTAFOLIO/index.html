@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Juan Cortés | Software Developer</title>
+<meta name="description" content="Portafolio profesional de Juan Cortés, especialista en backend con Java y desarrollo web moderno con React/Next.js."/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{primary:'#020617',accent:'#22d3ee',accent2:'#6366f1',neon:'#0ea5e9'},fontFamily:{sans:['Inter','sans-serif']}}}}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{scroll-behavior:smooth}
+body{background:#020617;font-family:'Inter',sans-serif;color:#e2e8f0}
+.glow{text-shadow:0 0 20px rgba(34,211,238,.6),0 0 40px rgba(34,211,238,.3)}
+.glow-box{box-shadow:0 0 20px rgba(34,211,238,.15),0 4px 30px rgba(0,0,0,.5)}
+.glow-box:hover{box-shadow:0 0 35px rgba(34,211,238,.35),0 8px 40px rgba(0,0,0,.6)}
+.gradient-text{background:linear-gradient(135deg,#22d3ee,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grid-bg{background-image:linear-gradient(rgba(34,211,238,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.04) 1px,transparent 1px);background-size:50px 50px}
+.hero-bg{background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(99,102,241,.2) 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 80% 100%,rgba(34,211,238,.1) 0%,transparent 60%)}
+.glass{background:rgba(15,23,42,.7);backdrop-filter:blur(12px);border:1px solid rgba(34,211,238,.12)}
+.glass:hover{border-color:rgba(34,211,238,.35);transition:all .3s ease}
+.badge{display:inline-flex;align-items:center;padding:.25rem .75rem;border-radius:9999px;font-size:.75rem;font-weight:600;background:rgba(34,211,238,.1);color:#22d3ee;border:1px solid rgba(34,211,238,.25);letter-spacing:.05em}
+.btn-primary{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font-weight:600;padding:.75rem 2rem;border-radius:.75rem;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s;box-shadow:0 0 20px rgba(34,211,238,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 35px rgba(34,211,238,.5)}
+.btn-outline{background:transparent;color:#22d3ee;font-weight:600;padding:.75rem 2rem;border-radius:.75rem;border:1.5px solid rgba(34,211,238,.5);display:inline-flex;align-items:center;gap:.5rem;transition:all .3s}
+.btn-outline:hover{background:rgba(34,211,238,.08);border-color:#22d3ee;transform:translateY(-2px)}
+.tech-card{background:rgba(15,23,42,.8);border:1px solid rgba(34,211,238,.1);border-radius:.75rem;padding:.875rem 1.25rem;display:flex;align-items:center;gap:.75rem;transition:all .3s;cursor:default}
+.tech-card:hover{border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.06);transform:translateY(-3px)}
+.animate-float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.nav-link{position:relative;color:#94a3b8;font-weight:500;transition:color .3s;font-size:.9rem}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,#22d3ee,#6366f1);transition:width .3s}
+.nav-link:hover{color:#22d3ee}
+.nav-link:hover::after{width:100%}
+.project-img{width:100%;height:180px;object-fit:cover;border-radius:.5rem;margin-bottom:1.25rem;border:1px solid rgba(34,211,238,.1)}
+.section-line{display:inline-block;width:3rem;height:3px;background:linear-gradient(90deg,#22d3ee,#6366f1);border-radius:9999px;margin-bottom:1rem}
+.scrollbar-hide::-webkit-scrollbar{display:none}
+.tag-java{background:rgba(248,113,113,.1);color:#f87171;border-color:rgba(248,113,113,.25)}
+.tag-spring{background:rgba(74,222,128,.1);color:#4ade80;border-color:rgba(74,222,128,.25)}
+.tag-mysql{background:rgba(96,165,250,.1);color:#60a5fa;border-color:rgba(96,165,250,.25)}
+.tag-sqlite{background:rgba(167,139,250,.1);color:#a78bfa;border-color:rgba(167,139,250,.25)}
+.tag-gdevelop{background:rgba(251,191,36,.1);color:#fbbf24;border-color:rgba(251,191,36,.25)}
+.tag-gamedev{background:rgba(248,113,113,.1);color:#f87171;border-color:rgba(248,113,113,.25)}
+.tag-pixel{background:rgba(167,139,250,.1);color:#a78bfa;border-color:rgba(167,139,250,.25)}
+</style>
+</head>
+<body class="grid-bg">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50" style="background:rgba(2,6,23,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(34,211,238,.08)">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <span class="gradient-text font-bold text-lg tracking-tight">JC.dev</span>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#hero" class="nav-link">Inicio</a>
+      <a href="#projects" class="nav-link">Proyectos</a>
+      <a href="#stack" class="nav-link">Stack</a>
+      <a href="#about" class="nav-link">Acerca</a>
+    </div>
+    <a href="https://github.com/PROYECTOS64" target="_blank" class="btn-primary text-sm py-2 px-5">
+      <i class="fab fa-github"></i> GitHub
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="hero-bg min-h-screen flex items-center pt-20 pb-16">
+  <div class="max-w-6xl mx-auto px-6 w-full">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="fade-in">
+        <div class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2)">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span class="text-accent text-sm font-medium">Disponible para proyectos</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-black leading-tight mb-4">
+          <span class="text-white">Juan</span><br/>
+          <span class="gradient-text glow">Cortés</span>
+        </h1>
+        <p class="text-xl md:text-2xl font-semibold text-slate-300 mb-4">Software Developer</p>
+        <p class="text-slate-400 text-base leading-relaxed mb-4 max-w-lg">
+          Especialista en soluciones backend con <span class="text-accent font-semibold">Java</span> y desarrollo web moderno con <span class="text-accent font-semibold">React/Next.js</span>.
+        </p>
+        <p class="text-slate-500 text-sm leading-relaxed mb-10 max-w-lg">
+          Estudiante de Ingeniería en Software en la Universidad de Guayaquil, enfocado en construir aplicaciones escalables y experiencias interactivas.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://www.linkedin.com/in/juan-cortes-8401a2293" target="_blank" id="btn-linkedin" class="btn-primary">
+            <i class="fab fa-linkedin"></i> LinkedIn
+          </a>
+          <a href="https://github.com/PROYECTOS64" target="_blank" id="btn-github" class="btn-outline">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+      <div class="hidden lg:flex justify-center items-center fade-in">
+        <div class="relative">
+          <div class="animate-float">
+            <div class="w-72 h-72 rounded-full" style="background:linear-gradient(135deg,rgba(34,211,238,.15),rgba(99,102,241,.15));border:1px solid rgba(34,211,238,.2);display:flex;align-items:center;justify-content:center;">
+              <div class="text-center">
+                <div class="text-8xl mb-4">👨‍💻</div>
+                <div class="gradient-text font-bold text-lg">Full Stack Dev</div>
+              </div>
+            </div>
+          </div>
+          <!-- floating badges -->
+          <div class="absolute -top-4 -right-8 glass rounded-xl px-4 py-2 text-sm font-semibold text-accent">
+            <i class="fab fa-java mr-1"></i> Java
+          </div>
+          <div class="absolute -bottom-4 -left-8 glass rounded-xl px-4 py-2 text-sm font-semibold text-indigo-400">
+            <i class="fab fa-react mr-1"></i> React
+          </div>
+          <div class="absolute top-1/2 -right-16 glass rounded-xl px-4 py-2 text-sm font-semibold text-emerald-400">
+            <i class="fas fa-database mr-1"></i> MySQL
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Stats -->
+    <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 fade-in">
+      <div class="glass rounded-2xl p-5 text-center glow-box">
+        <div class="text-3xl font-black gradient-text">2+</div>
+        <div class="text-slate-400 text-sm mt-1">Proyectos Reales</div>
+      </div>
+      <div class="glass rounded-2xl p-5 text-center glow-box">
+        <div class="text-3xl font-black gradient-text">13+</div>
+        <div class="text-slate-400 text-sm mt-1">Tecnologías</div>
+      </div>
+      <div class="glass rounded-2xl p-5 text-center glow-box">
+        <div class="text-3xl font-black gradient-text">UG</div>
+        <div class="text-slate-400 text-sm mt-1">Universidad</div>
+      </div>
+      <div class="glass rounded-2xl p-5 text-center glow-box">
+        <div class="text-3xl font-black gradient-text">🔥</div>
+        <div class="text-slate-400 text-sm mt-1">Siempre Aprendiendo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 fade-in">
+      <div class="section-line mx-auto"></div>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Proyectos <span class="gradient-text">Destacados</span></h2>
+      <p class="text-slate-400 max-w-xl mx-auto">Soluciones reales construidas con tecnología de punta y buenas prácticas de ingeniería de software.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Project 1 -->
+      <div class="glass rounded-2xl p-6 glow-box fade-in transition-all duration-300 group">
+        <div class="relative overflow-hidden rounded-xl mb-5">
+          <img src="gestion de inventario.png" alt="Sistema de Gestión de Inventario y Ventas" class="project-img group-hover:scale-105 transition-transform duration-500" style="margin-bottom:0"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <span class="text-accent text-sm font-semibold"><i class="fas fa-external-link-alt mr-1"></i> Ver Proyecto</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(34,211,238,.15)">
+            <i class="fas fa-boxes text-accent text-sm"></i>
+          </div>
+          <h3 class="text-white font-bold text-lg">Sistema de Gestión de Inventario y Ventas</h3>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+          Aplicación web full-stack con arquitectura cliente-servidor desacoplada. Frontend en <strong class="text-cyan-400">React</strong> y backend en <strong class="text-green-400">Node.js</strong>. Implementa gestión de productos, control de inventario, registro de ventas y persistencia de datos.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge" style="background:rgba(34,211,238,.1);color:#22d3ee;border-color:rgba(34,211,238,.25)"><i class="fab fa-react mr-1"></i> React</span>
+          <span class="badge" style="background:rgba(74,222,128,.1);color:#4ade80;border-color:rgba(74,222,128,.25)"><i class="fab fa-node-js mr-1"></i> Node.js</span>
+          <span class="badge tag-mysql"><i class="fas fa-database mr-1"></i> MySQL</span>
+          <span class="badge tag-sqlite">SQLite</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="glass rounded-2xl p-6 glow-box fade-in transition-all duration-300 group">
+        <div class="relative overflow-hidden rounded-xl mb-5">
+          <img src="videojuego gdevelop.png" alt="Proyecto Educativo 2D: Islas Galápagos" class="project-img group-hover:scale-105 transition-transform duration-500" style="margin-bottom:0"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <span class="text-accent text-sm font-semibold"><i class="fas fa-gamepad mr-1"></i> Jugar</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(251,191,36,.15)">
+            <i class="fas fa-gamepad text-yellow-400 text-sm"></i>
+          </div>
+          <h3 class="text-white font-bold text-lg">Proyecto Educativo 2D: Islas Galápagos</h3>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+          Videojuego de aventuras y misiones desarrollado en GDevelop 5. Implementa lógica de comportamiento de NPCs, sistemas de misiones dinámicas y mecánicas de colisiones en entornos 2D.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge tag-gdevelop"><i class="fas fa-gamepad mr-1"></i> GDevelop 5</span>
+          <span class="badge tag-gamedev">Game Dev</span>
+          <span class="badge tag-pixel">Pixel Art</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack" class="py-24" style="background:rgba(15,23,42,.4)">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 fade-in">
+      <div class="section-line mx-auto"></div>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Mi <span class="gradient-text">Stack Tecnológico</span></h2>
+      <p class="text-slate-400 max-w-xl mx-auto">Herramientas y tecnologías con las que construyo soluciones digitales de alto impacto.</p>
+    </div>
+
+    <!-- Languages -->
+    <div class="mb-10 fade-in">
+      <p class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+        <span class="w-8 h-px bg-accent/40 inline-block"></span>
+        Lenguajes
+        <span class="w-8 h-px bg-accent/40 inline-block"></span>
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        <div class="tech-card"><span class="text-2xl">🐍</span><span class="text-slate-200 font-semibold text-sm">Python</span></div>
+        <div class="tech-card"><span class="text-2xl">☕</span><span class="text-slate-200 font-semibold text-sm">Java</span></div>
+        <div class="tech-card"><span class="text-xl text-yellow-400"><i class="fab fa-js-square"></i></span><span class="text-slate-200 font-semibold text-sm">JavaScript</span></div>
+        <div class="tech-card"><span class="text-xl text-orange-400"><i class="fab fa-html5"></i></span><span class="text-slate-200 font-semibold text-sm">HTML5</span></div>
+      </div>
+    </div>
+
+    <!-- Frontend -->
+    <div class="mb-10 fade-in">
+      <p class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+        <span class="w-8 h-px bg-indigo-400/40 inline-block"></span>
+        Frontend & UI
+        <span class="w-8 h-px bg-indigo-400/40 inline-block"></span>
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        <div class="tech-card"><span class="text-xl text-cyan-400"><i class="fab fa-react"></i></span><span class="text-slate-200 font-semibold text-sm">React</span></div>
+        <div class="tech-card"><span class="text-xl">▲</span><span class="text-slate-200 font-semibold text-sm">Next.js</span></div>
+        <div class="tech-card"><span class="text-xl text-blue-400"><i class="fab fa-css3-alt"></i></span><span class="text-slate-200 font-semibold text-sm">CSS3</span></div>
+        <div class="tech-card"><span class="text-xl text-purple-400"><i class="fab fa-bootstrap"></i></span><span class="text-slate-200 font-semibold text-sm">Bootstrap</span></div>
+      </div>
+    </div>
+
+    <!-- Backend & DB -->
+    <div class="mb-10 fade-in">
+      <p class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+        <span class="w-8 h-px bg-emerald-400/40 inline-block"></span>
+        Backend & Bases de Datos
+        <span class="w-8 h-px bg-emerald-400/40 inline-block"></span>
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        <div class="tech-card"><span class="text-xl text-green-400">🌿</span><span class="text-slate-200 font-semibold text-sm">Spring Boot</span></div>
+        <div class="tech-card"><span class="text-xl text-blue-300"><i class="fas fa-database"></i></span><span class="text-slate-200 font-semibold text-sm">MySQL</span></div>
+        <div class="tech-card"><span class="text-xl text-emerald-400">⚡</span><span class="text-slate-200 font-semibold text-sm">Supabase</span></div>
+        <div class="tech-card"><span class="text-xl text-violet-300">🗄️</span><span class="text-slate-200 font-semibold text-sm">SQLite</span></div>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div class="fade-in">
+      <p class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+        <span class="w-8 h-px bg-yellow-400/40 inline-block"></span>
+        Herramientas
+        <span class="w-8 h-px bg-yellow-400/40 inline-block"></span>
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        <div class="tech-card"><span class="text-xl text-yellow-400">🎮</span><span class="text-slate-200 font-semibold text-sm">GDevelop 5</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / CONTACT -->
+<section id="about" class="py-24">
+  <div class="max-w-4xl mx-auto px-6 text-center fade-in">
+    <div class="section-line mx-auto"></div>
+    <h2 class="text-3xl md:text-4xl font-black text-white mb-6">¿Trabajamos <span class="gradient-text">Juntos?</span></h2>
+    <p class="text-slate-400 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+      Soy un desarrollador apasionado por crear soluciones tecnológicas que generen impacto real. Si buscas a alguien comprometido, orientado al detalle y con hambre de aprender, estoy disponible para colaborar.
+    </p>
+    <div class="flex flex-wrap justify-center gap-5 mb-16">
+      <a href="https://www.linkedin.com/in/juan-cortes-8401a2293" target="_blank" id="footer-linkedin" class="btn-primary text-base">
+        <i class="fab fa-linkedin text-lg"></i> Conectar en LinkedIn
+      </a>
+      <a href="https://github.com/PROYECTOS64" target="_blank" id="footer-github" class="btn-outline text-base">
+        <i class="fab fa-github text-lg"></i> Ver GitHub
+      </a>
+    </div>
+    <!-- Contact info cards -->
+    <div class="grid sm:grid-cols-3 gap-4 mb-20">
+      <div class="glass rounded-xl p-5 glow-box">
+        <i class="fas fa-map-marker-alt text-accent text-xl mb-2"></i>
+        <p class="text-slate-300 font-semibold text-sm">Ubicación</p>
+        <p class="text-slate-500 text-xs mt-1">Guayaquil, Ecuador</p>
+      </div>
+      <div class="glass rounded-xl p-5 glow-box">
+        <i class="fas fa-graduation-cap text-indigo-400 text-xl mb-2"></i>
+        <p class="text-slate-300 font-semibold text-sm">Universidad</p>
+        <p class="text-slate-500 text-xs mt-1">Universidad de Guayaquil</p>
+      </div>
+      <div class="glass rounded-xl p-5 glow-box">
+        <i class="fas fa-code text-emerald-400 text-xl mb-2"></i>
+        <p class="text-slate-300 font-semibold text-sm">Especialidad</p>
+        <p class="text-slate-500 text-xs mt-1">Backend · Java · React</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid rgba(34,211,238,.08);background:rgba(2,6,23,.9)">
+  <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+    <span class="gradient-text font-bold text-lg">JC.dev</span>
+    <p class="text-slate-500 text-sm text-center">© 2026 Juan Cortés — Portafolio Profesional. Universidad de Guayaquil.</p>
+    <div class="flex gap-4">
+      <a href="https://www.linkedin.com/in/juan-cortes-8401a2293" target="_blank" class="text-slate-500 hover:text-accent transition-colors text-lg"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/PROYECTOS64" target="_blank" class="text-slate-500 hover:text-accent transition-colors text-lg"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll animations
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:0.12});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+// Smooth active nav highlight
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-link');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur=s.id});
+  navLinks.forEach(l=>{
+    l.style.color=l.getAttribute('href')==='#'+cur?'#22d3ee':'';
+  });
+});
+</script>
+</body>
+</html>
